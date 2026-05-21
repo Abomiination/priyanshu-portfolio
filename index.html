@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portfolio of Priyanshu Pandey — Computer Science IoT graduate skilled in Python, IoT, Data Analytics, Cybersecurity, and Network Security." />
+  <title>Priyanshu Pandey | Portfolio</title>
+  <style>
+    :root {
+      --ink: #101018;
+      --paper: #fff7df;
+      --yellow: #ffd23f;
+      --pink: #ff3fb4;
+      --purple: #7d4dff;
+      --cyan: #34e7ff;
+      --green: #7cff6b;
+      --muted: #554961;
+      --panel: rgba(255, 247, 223, 0.9);
+      --shadow: 9px 9px 0 #101018;
+      --shadow-sm: 5px 5px 0 #101018;
+      --radius: 24px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: ui-rounded, "Trebuchet MS", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(255, 63, 180, .34), transparent 27%),
+        radial-gradient(circle at 88% 14%, rgba(52, 231, 255, .36), transparent 28%),
+        radial-gradient(circle at 70% 82%, rgba(124, 77, 255, .28), transparent 30%),
+        linear-gradient(135deg, #fff4bc, #ffd9f0 42%, #d7f8ff);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -2;
+      background-image:
+        linear-gradient(rgba(16,16,24,.075) 2px, transparent 2px),
+        linear-gradient(90deg, rgba(16,16,24,.075) 2px, transparent 2px);
+      background-size: 34px 34px;
+      mask-image: radial-gradient(circle at center, black 35%, transparent 82%);
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      opacity: .14;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      mix-blend-mode: multiply;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea { font: inherit; }
+    button { color: inherit; }
+    .container { width: min(1140px, calc(100% - 34px)); margin: 0 auto; }
+
+    .aura-bg {
+      position: fixed;
+      width: 680px;
+      height: 680px;
+      left: 50%;
+      top: 46%;
+      transform: translate(-50%, -50%);
+      border-radius: 44% 56% 46% 54%;
+      background: conic-gradient(from 90deg, var(--yellow), var(--pink), var(--purple), var(--cyan), var(--green), var(--yellow));
+      filter: blur(34px);
+      opacity: .32;
+      animation: auraSpin 18s linear infinite, auraMorph 8s ease-in-out infinite;
+      z-index: -3;
+    }
+
+    @keyframes auraSpin {
+      to { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+
+    @keyframes auraMorph {
+      50% { border-radius: 63% 37% 58% 42%; }
+    }
+
+    header {
+      position: sticky;
+      top: 14px;
+      z-index: 50;
+      padding-top: 14px;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border: 3px solid var(--ink);
+      border-radius: 999px;
+      background: rgba(255, 247, 223, .78);
+      box-shadow: var(--shadow-sm);
+      backdrop-filter: blur(14px);
+      padding: 11px 13px 11px 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 1000;
+      letter-spacing: -.04em;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border: 3px solid var(--ink);
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--yellow), var(--pink));
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    nav ul { display: flex; list-style: none; align-items: center; gap: 5px; }
+    nav a {
+      display: inline-flex;
+      padding: 10px 13px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 900;
+      transition: .2s ease;
+    }
+    nav a:hover { background: var(--yellow); transform: rotate(-2deg); }
+
+    .nav-cta {
+      padding: 12px 16px;
+      border: 3px solid var(--ink);
+      border-radius: 999px;
+      background: var(--cyan);
+      box-shadow: 4px 4px 0 var(--ink);
+      font-weight: 1000;
+      cursor: pointer;
+      transition: .2s ease;
+    }
+    .nav-cta:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--ink); }
+
+    .hero {
+      min-height: calc(100vh - 80px);
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 38px;
+      align-items: center;
+      padding: 70px 0 54px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      border: 3px solid var(--ink);
+      border-radius: 999px;
+      background: var(--paper);
+      box-shadow: var(--shadow-sm);
+      padding: 10px 14px;
+      font-weight: 1000;
+      margin-bottom: 24px;
+      transform: rotate(-1.5deg);
+    }
+
+    .badge .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--green);
+      border: 2px solid var(--ink);
+      animation: pop 1.4s infinite;
+    }
+
+    @keyframes pop {
+      50% { transform: scale(1.4); background: var(--pink); }
+    }
+
+    h1 {
+      font-size: clamp(46px, 8vw, 94px);
+      line-height: .92;
+      letter-spacing: -.075em;
+      text-transform: uppercase;
+      text-shadow: 4px 4px 0 rgba(255,255,255,.9), 8px 8px 0 rgba(16,16,24,.16);
+    }
+
+    .gradient-text {
+      display: inline-block;
+      background: linear-gradient(90deg, var(--pink), var(--purple), var(--cyan), var(--yellow));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-stroke: 2px var(--ink);
+      filter: drop-shadow(4px 4px 0 rgba(16,16,24,.22));
+      animation: jitter 2.6s infinite;
+    }
+
+    @keyframes jitter {
+      0%, 91%, 100% { transform: translate(0,0) rotate(0); }
+      92% { transform: translate(2px,-2px) rotate(.6deg); }
+      94% { transform: translate(-3px,1px) rotate(-.8deg); }
+      96% { transform: translate(1px,3px) rotate(.3deg); }
+    }
+
+    .hero-copy p {
+      margin-top: 24px;
+      max-width: 665px;
+      font-size: 18px;
+      line-height: 1.8;
+      font-weight: 750;
+      color: #30273a;
+    }
+
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 32px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 15px 18px;
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      box-shadow: var(--shadow-sm);
+      font-weight: 1000;
+      transition: .2s ease;
+      background: var(--paper);
+      cursor: pointer;
+    }
+    .btn:hover { transform: translate(-3px,-3px) rotate(-1deg); box-shadow: 8px 8px 0 var(--ink); }
+    .btn-primary { background: var(--yellow); }
+
+    .profile-wrap { position: relative; min-height: 560px; display: grid; place-items: center; }
+    .percentage {
+      position: absolute;
+      left: 10px;
+      top: 52px;
+      width: 160px;
+      aspect-ratio: 1;
+      border: 4px solid var(--ink);
+      border-radius: 50%;
+      background: conic-gradient(var(--pink) 0 92%, var(--paper) 92% 100%);
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      place-items: center;
+      font-size: 34px;
+      font-weight: 1000;
+      transform: rotate(-8deg);
+      animation: float 4.6s ease-in-out infinite;
+    }
+    .percentage span { font-size: 15px; display: block; text-align: center; }
+
+    .profile-card {
+      position: relative;
+      width: min(420px, 92vw);
+      min-height: 510px;
+      border: 4px solid var(--ink);
+      border-radius: 34px;
+      background: var(--panel);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transform: rotate(2deg);
+      isolation: isolate;
+    }
+
+    .profile-card::before {
+      content: "";
+      position: absolute;
+      inset: -80px;
+      background: repeating-conic-gradient(from 18deg, rgba(255,63,180,.35) 0deg 9deg, rgba(52,231,255,.28) 9deg 18deg, rgba(255,210,63,.28) 18deg 27deg);
+      animation: cardAura 12s linear infinite;
+      z-index: -2;
+    }
+
+    @keyframes cardAura { to { transform: rotate(360deg); } }
+
+    .profile-card::after {
+      content: "";
+      position: absolute;
+      inset: 16px;
+      border: 3px dashed rgba(16,16,24,.5);
+      border-radius: 24px;
+      pointer-events: none;
+    }
+
+    .avatar {
+      margin: 24px auto 16px;
+      width: calc(100% - 48px);
+      height: 250px;
+      border: 4px solid var(--ink);
+      border-radius: 28px;
+      background:
+        radial-gradient(circle at 50% 35%, #fff 0 7%, transparent 7.5%),
+        radial-gradient(circle at 50% 38%, var(--cyan) 0 22%, transparent 22.5%),
+        radial-gradient(circle at 50% 50%, var(--purple) 0 38%, transparent 39%),
+        radial-gradient(circle at 50% 52%, var(--pink) 0 56%, transparent 57%),
+        var(--yellow);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .avatar::before {
+      content: "PP";
+      font-size: 92px;
+      font-weight: 1000;
+      letter-spacing: -.12em;
+      -webkit-text-stroke: 2px var(--ink);
+      color: var(--paper);
+      text-shadow: 6px 6px 0 var(--ink);
+      z-index: 2;
+    }
+
+    .avatar::after {
+      content: "";
+      position: absolute;
+      width: 140%;
+      height: 36px;
+      background: rgba(255,255,255,.45);
+      transform: rotate(-18deg);
+      animation: scan 2.6s linear infinite;
+    }
+
+    @keyframes scan { from { top: -60px; } to { top: 110%; } }
+    @keyframes float { 50% { transform: translateY(-14px) rotate(3deg); } }
+
+    .card-body { position: relative; padding: 0 26px 28px; }
+    .card-body h2 { font-size: 31px; letter-spacing: -.04em; text-transform: uppercase; }
+    .card-body .role { margin-top: 7px; font-weight: 1000; color: #5b28b8; }
+
+    .quick-stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-top: 20px; }
+    .stat {
+      border: 3px solid var(--ink);
+      border-radius: 16px;
+      background: var(--paper);
+      padding: 12px 8px;
+      text-align: center;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+    .stat strong { display: block; font-size: 20px; }
+    .stat small { font-weight: 900; color: var(--muted); }
+
+    .float-tag {
+      position: absolute;
+      border: 3px solid var(--ink);
+      background: var(--paper);
+      border-radius: 16px;
+      padding: 10px 12px;
+      box-shadow: var(--shadow-sm);
+      font-weight: 1000;
+      animation: float 4s ease-in-out infinite;
+    }
+    .tag-a { right: 2px; top: 104px; background: var(--cyan); }
+    .tag-b { left: 18px; bottom: 86px; background: var(--green); animation-delay: -1.2s; }
+
+    section { padding: 82px 0; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 25px; margin-bottom: 30px; }
+    .kicker { font-weight: 1000; text-transform: uppercase; letter-spacing: .16em; color: #6d25c9; }
+    .section-title { margin-top: 9px; font-size: clamp(34px, 5.4vw, 62px); line-height: .96; letter-spacing: -.07em; text-transform: uppercase; }
+    .section-desc { max-width: 470px; color: #3d334a; line-height: 1.7; font-weight: 780; }
+
+    .grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+    .panel {
+      position: relative;
+      border: 4px solid var(--ink);
+      border-radius: var(--radius);
+      background: var(--panel);
+      box-shadow: var(--shadow-sm);
+      padding: 24px;
+      overflow: hidden;
+      transition: .22s ease;
+    }
+    .panel:hover { transform: translate(-4px,-4px) rotate(-.6deg); box-shadow: var(--shadow); }
+    .panel::before {
+      content: "";
+      position: absolute;
+      width: 160px;
+      height: 160px;
+      right: -70px;
+      top: -80px;
+      border-radius: 50%;
+      background: rgba(255,63,180,.2);
+    }
+    .panel h3 { position: relative; font-size: 23px; letter-spacing: -.03em; margin-bottom: 12px; text-transform: uppercase; }
+    .panel p, .panel li { position: relative; color: #3c3148; line-height: 1.65; font-weight: 760; }
+    .icon {
+      width: 50px;
+      height: 50px;
+      display: grid;
+      place-items: center;
+      border: 3px solid var(--ink);
+      border-radius: 16px;
+      background: var(--yellow);
+      box-shadow: 3px 3px 0 var(--ink);
+      font-weight: 1000;
+      margin-bottom: 18px;
+    }
+
+    .about-grid { grid-template-columns: 1.2fr .8fr; }
+    .detail-list { display: grid; gap: 10px; }
+    .detail { display: flex; gap: 10px; align-items: flex-start; font-weight: 850; line-height: 1.45; }
+    .detail b { min-width: 92px; color: #6d25c9; }
+
+    .skills-cloud { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+    .skill {
+      display: inline-flex;
+      padding: 9px 12px;
+      border: 3px solid var(--ink);
+      border-radius: 999px;
+      background: var(--paper);
+      box-shadow: 3px 3px 0 var(--ink);
+      font-weight: 1000;
+      font-size: 14px;
+    }
+    .skill:nth-child(3n) { background: var(--cyan); }
+    .skill:nth-child(3n+1) { background: var(--yellow); }
+    .skill:nth-child(3n+2) { background: #ffd1ee; }
+
+    .projects { grid-template-columns: repeat(2, 1fr); }
+    .project { min-height: 280px; display: flex; flex-direction: column; justify-content: space-between; }
+    .project-top { display: flex; justify-content: space-between; gap: 12px; align-items: start; margin-bottom: 15px; }
+    .date-chip {
+      flex: none;
+      border: 3px solid var(--ink);
+      border-radius: 999px;
+      background: var(--cyan);
+      box-shadow: 3px 3px 0 var(--ink);
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 1000;
+    }
+    .tech { margin-top: 8px; color: #6d25c9; font-weight: 1000; }
+    .accuracy {
+      margin-top: 18px;
+      display: inline-flex;
+      width: fit-content;
+      border: 3px solid var(--ink);
+      border-radius: 14px;
+      padding: 8px 10px;
+      background: var(--green);
+      box-shadow: 3px 3px 0 var(--ink);
+      font-weight: 1000;
+    }
+
+    .timeline { position: relative; display: grid; gap: 18px; }
+    .timeline::before { content: ""; position: absolute; left: 23px; top: 20px; bottom: 20px; width: 5px; background: var(--ink); border-radius: 999px; }
+    .timeline-item { position: relative; padding-left: 64px; }
+    .timeline-dot { position: absolute; left: 7px; top: 26px; width: 36px; height: 36px; border: 4px solid var(--ink); border-radius: 50%; background: var(--pink); box-shadow: 3px 3px 0 var(--ink); }
+    .cert-grid { grid-template-columns: repeat(2,1fr); }
+    .cert .issuer { font-weight: 1000; color: #6d25c9; margin-bottom: 8px; }
+
+    .contact-card {
+      border: 5px solid var(--ink);
+      border-radius: 34px;
+      background:
+        radial-gradient(circle at 82% 20%, rgba(255,63,180,.28), transparent 30%),
+        radial-gradient(circle at 18% 70%, rgba(52,231,255,.32), transparent 32%),
+        var(--paper);
+      box-shadow: var(--shadow);
+      padding: 44px;
+      position: relative;
+      overflow: hidden;
+    }
+    .contact-content { position: relative; z-index: 2; display: grid; grid-template-columns: 1.1fr .9fr; gap: 24px; align-items: center; }
+    .contact-card h2 { font-size: clamp(36px, 6vw, 72px); line-height: .92; letter-spacing: -.08em; text-transform: uppercase; }
+    .contact-card p { margin-top: 16px; color: #3d334a; line-height: 1.75; font-weight: 800; }
+    .links { display: grid; gap: 12px; }
+    .link-card {
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      background: rgba(255,255,255,.52);
+      padding: 15px 16px;
+      box-shadow: 4px 4px 0 var(--ink);
+      font-weight: 1000;
+      transition: .2s ease;
+      word-break: break-word;
+    }
+    .link-card:hover { transform: translate(-3px,-3px); box-shadow: 7px 7px 0 var(--ink); background: var(--yellow); }
+
+    footer { padding: 34px 0 44px; text-align: center; font-weight: 1000; }
+
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    .chat-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      place-items: center;
+      padding: 20px;
+      background: rgba(16,16,24,.42);
+      backdrop-filter: blur(10px);
+    }
+    .chat-overlay.active { display: grid; }
+    .chat-box {
+      width: min(560px, 100%);
+      border: 5px solid var(--ink);
+      border-radius: 30px;
+      background: var(--paper);
+      box-shadow: 14px 14px 0 rgba(16,16,24,.95);
+      overflow: hidden;
+      animation: chatPop .24s ease-out;
+    }
+    .chat-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      padding: 18px 20px;
+      border-bottom: 4px solid var(--ink);
+      background: linear-gradient(135deg, var(--yellow), #ffd1ee, var(--cyan));
+    }
+    .chat-head h3 { font-size: 24px; line-height: 1; text-transform: uppercase; letter-spacing: -.04em; }
+    .chat-head p { margin-top: 5px; font-weight: 900; color: #3c3148; }
+    .chat-close {
+      width: 42px;
+      height: 42px;
+      border: 3px solid var(--ink);
+      border-radius: 50%;
+      background: var(--paper);
+      box-shadow: 3px 3px 0 var(--ink);
+      font-weight: 1000;
+      cursor: pointer;
+    }
+    .chat-form { display: grid; gap: 14px; padding: 20px; }
+    .chat-form label { display: grid; gap: 7px; font-weight: 1000; }
+    .chat-form input, .chat-form textarea {
+      width: 100%;
+      border: 3px solid var(--ink);
+      border-radius: 16px;
+      background: #fffdf3;
+      padding: 13px 14px;
+      font-weight: 800;
+      color: var(--ink);
+      outline: none;
+    }
+    .chat-form textarea { min-height: 150px; resize: vertical; }
+    .chat-form input:focus, .chat-form textarea:focus { box-shadow: 0 0 0 4px rgba(52,231,255,.4); }
+    .chat-note { font-size: 13px; line-height: 1.5; font-weight: 800; color: #584b63; }
+    .chat-submit {
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      background: var(--green);
+      box-shadow: var(--shadow-sm);
+      padding: 14px 18px;
+      font-weight: 1000;
+      cursor: pointer;
+      transition: .2s ease;
+    }
+    .chat-submit:hover { transform: translate(-3px,-3px); box-shadow: 8px 8px 0 var(--ink); }
+    @keyframes chatPop {
+      from { opacity: 0; transform: translateY(18px) scale(.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @media (max-width: 930px) {
+      nav ul { display: none; }
+      .hero, .about-grid, .grid, .projects, .cert-grid, .contact-content { grid-template-columns: 1fr; }
+      .hero { padding-top: 50px; }
+      .profile-wrap { min-height: 535px; }
+      .section-head { flex-direction: column; align-items: start; }
+      .percentage { width: 128px; font-size: 28px; left: 0; top: 20px; }
+      .tag-a { right: 0; }
+    }
+
+    @media (max-width: 560px) {
+      .container { width: min(100% - 24px, 1140px); }
+      .brand span:last-child { display: none; }
+      .nav { border-width: 2px; box-shadow: 4px 4px 0 var(--ink); }
+      .nav-cta { padding: 10px 12px; border-width: 2px; }
+      .hero { padding-top: 36px; }
+      .gradient-text { -webkit-text-stroke: 1px var(--ink); }
+      .profile-wrap { min-height: auto; padding-top: 18px; }
+      .percentage, .float-tag { display: none; }
+      .profile-card { transform: none; min-height: 480px; box-shadow: 6px 6px 0 var(--ink); }
+      .avatar { height: 220px; }
+      .quick-stats { grid-template-columns: 1fr; }
+      section { padding: 62px 0; }
+      .panel, .contact-card { box-shadow: 5px 5px 0 var(--ink); }
+      .contact-card { padding: 28px; }
+      .timeline-item { padding-left: 54px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="aura-bg" aria-hidden="true"></div>
+
+  <header class="container">
+    <div class="nav">
+      <a class="brand" href="#top" aria-label="Priyanshu Pandey home">
+        <span class="brand-mark">霊</span>
+        <span>Priyanshu Pandey</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#certs">Certs</a></li>
+        </ul>
+      </nav>
+      <button class="nav-cta contact-trigger" type="button">Contact</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero container">
+      <div class="hero-copy reveal">
+        <div class="badge"><span class="dot"></span> Entry-level tech talent · Mumbai, India</div>
+        <h1>IoT, data & security with <span class="gradient-text">100% aura</span>.</h1>
+        <p>
+          B.Tech Computer Science (IoT) graduate with expertise in IoT System Design, Data Analytics,
+          and Cybersecurity. I build safety-critical systems, predictive analytics models, and full-stack tools
+          that solve real operational problems.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projects">View Projects ⚡</a>
+          <button class="btn contact-trigger" type="button">Open Chat Box</button>
+        </div>
+      </div>
+
+      <div class="profile-wrap reveal">
+        <div class="percentage">100%<span>Detection<br />Mode</span></div>
+        <span class="float-tag tag-a">KNN · 95%</span>
+        <span class="float-tag tag-b">Latency ↓ 40%</span>
+        <article class="profile-card" aria-label="Profile card">
+          <div class="avatar"></div>
+          <div class="card-body">
+            <h2>Priyanshu Pandey</h2>
+            <div class="role">Computer Science IoT Graduate</div>
+            <p>Python · Network Security · Forensic Technology · IoT Systems</p>
+            <div class="quick-stats">
+              <div class="stat"><strong>7.92</strong><small>CGPA</small></div>
+              <div class="stat"><strong>4</strong><small>Projects</small></div>
+              <div class="stat"><strong>5</strong><small>Certs</small></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="about" class="container">
+      <div class="section-head reveal">
+        <div>
+          <div class="kicker">About / Personal File</div>
+          <h2 class="section-title">Calm focus. High-impact technical systems.</h2>
+        </div>
+        <p class="section-desc">Seeking an entry-level role to leverage skills in Python, Network Security, and Forensic Technology.</p>
+      </div>
+
+      <div class="grid about-grid">
+        <article class="panel reveal">
+          <div class="icon">OBJ</div>
+          <h3>Objective</h3>
+          <p>
+            B.Tech Computer Science (IoT) graduate with expertise in IoT System Design, Data Analytics,
+            and Cybersecurity. Proven track record of building safety-critical systems with 100% detection
+            accuracy and optimizing operations by 40%.
+          </p>
+        </article>
+        <article class="panel reveal">
+          <div class="icon">ID</div>
+          <h3>Personal Details</h3>
+          <div class="detail-list">
+            <div class="detail"><b>Name</b><span>Priyanshu Pandey</span></div>
+            <div class="detail"><b>Location</b><span>Mumbai, India</span></div>
+            <div class="detail"><b>Address</b><span>Jogeshwari East, Mumbai, Maharashtra</span></div>
+            <div class="detail"><b>DOB</b><span>08/05/2003</span></div>
+            <div class="detail"><b>Email</b><span><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="8efefce7f7efe0fde6fbfeefe0eaebf7beb6bcbebebdcee9e3efe7e2a0ede1e3">[email&#160;protected]</a></span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="education" class="container">
+      <div class="section-head reveal">
+        <div>
+          <div class="kicker">Education</div>
+          <h2 class="section-title">Training grounds.</h2>
+        </div>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item reveal">
+          <span class="timeline-dot"></span>
+          <article class="panel">
+            <h3>Bachelor of Technology — Computer Science and Engineering (IoT)</h3>
+            <p><strong>Malla Reddy College of Engineering and Technology, JNTUH</strong></p>
+            <p>2021 – 2025 · CGPA: <strong>7.92</strong></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="container">
+      <div class="section-head reveal">
+        <div>
+          <div class="kicker">Skills</div>
+          <h2 class="section-title">Tools, tech, and core concepts.</h2>
+        </div>
+        <p class="section-desc">Programming, IoT, analytics, security tooling, and computer science fundamentals.</p>
+      </div>
+
+      <div class="grid">
+        <article class="panel reveal">
+          <div class="icon">01</div>
+          <h3>Languages</h3>
+          <div class="skills-cloud">
+            <span class="skill">Python</span><span class="skill">Java</span><span class="skill">C++</span>
+            <span class="skill">JavaScript</span><span class="skill">HTML/CSS</span><span class="skill">SQL</span><span class="skill">DBMS</span>
+          </div>
+        </article>
+        <article class="panel reveal">
+          <div class="icon">02</div>
+          <h3>Technologies</h3>
+          <div class="skills-cloud">
+            <span class="skill">IoT System Design</span><span class="skill">Arduino</span><span class="skill">Flask</span>
+            <span class="skill">Pandas</span><span class="skill">Scikit-Learn</span><span class="skill">Tableau</span>
+          </div>
+        </article>
+        <article class="panel reveal">
+          <div class="icon">03</div>
+          <h3>Tools & Concepts</h3>
+          <div class="skills-cloud">
+            <span class="skill">Nmap</span><span class="skill">Excel</span><span class="skill">Git</span><span class="skill">VS Code</span>
+            <span class="skill">Network Security</span><span class="skill">Data Structures</span><span class="skill">OOPs</span><span class="skill">Machine Learning KNN</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="projects" class="container">
+      <div class="section-head reveal">
+        <div>
+          <div class="kicker">Projects</div>
+          <h2 class="section-title">Built under pressure.</h2>
+        </div>
+        <p class="section-desc">Technical projects presented as bold case-study cards.</p>
+      </div>
+
+      <div class="grid projects">
+        <article class="panel project reveal">
+          <div>
+            <div class="project-top">
+              <div>
+                <h3>Gas Sniffer — IoT Safety System</h3>
+                <div class="tech">Arduino · C++ · Sensors</div>
+              </div>
+              <span class="date-chip">Nov 2022 – Feb 2023</span>
+            </div>
+            <p>Engineered a real-time IoT safety mechanism using MQ-2 sensors with automated SMS and buzzer incident alerts.</p>
+          </div>
+          <span class="accuracy">100% detection accuracy</span>
+        </article>
+
+        <article class="panel project reveal">
+          <div>
+            <div class="project-top">
+              <div>
+                <h3>Agrisight — AI Agricultural Analytics</h3>
+                <div class="tech">Python · Scikit-Learn · Pandas</div>
+              </div>
+              <span class="date-chip">Aug 2023 – Feb 2024</span>
+            </div>
+            <p>Developed a predictive analytics model using KNN algorithms and FAOSTAT data preprocessing to forecast crop yields.</p>
+          </div>
+          <span class="accuracy">95% forecast accuracy</span>
+        </article>
+
+        <article class="panel project reveal">
+          <div>
+            <div class="project-top">
+              <div>
+                <h3>Smart Canteen System</h3>
+                <div class="tech">Flask · SQL · HTML/CSS</div>
+              </div>
+              <span class="date-chip">Apr 2024 – Oct 2024</span>
+            </div>
+            <p>Deployed a full-stack web application for inventory and order management, improving canteen operations.</p>
+          </div>
+          <span class="accuracy">Queue time ↓ 40%</span>
+        </article>
+
+        <article class="panel project reveal">
+          <div>
+            <div class="project-top">
+              <div>
+                <h3>Smart Train Engine System</h3>
+                <div class="tech">IoT · Cloud Computing · Sensors</div>
+              </div>
+              <span class="date-chip">Nov 2024 – Apr 2025</span>
+            </div>
+            <p>Architected a railway collision-prevention system integrating Cloud IoT connectivity for real-time status monitoring and risk mitigation.</p>
+          </div>
+          <span class="accuracy">Risk mitigation system</span>
+        </article>
+      </div>
+    </section>
+
+    <section id="certs" class="container">
+      <div class="section-head reveal">
+        <div>
+          <div class="kicker">Certifications</div>
+          <h2 class="section-title">Proof of training.</h2>
+        </div>
+      </div>
+
+      <div class="grid cert-grid">
+        <article class="panel cert reveal">
+          <h3>ISO/IEC 27001:2022 Information Security Associate™</h3>
+          <div class="issuer">SkillFront · May 2026</div>
+          <p>ISMS, risk assessment, and security controls basics.</p>
+        </article>
+        <article class="panel cert reveal">
+          <h3>Cyber Security Virtual Experience</h3>
+          <div class="issuer">Deloitte via Forage</div>
+          <p>Analyzed web activity logs to detect suspicious patterns and security breaches.</p>
+        </article>
+        <article class="panel cert reveal">
+          <h3>Data Analytics Virtual Experience</h3>
+          <div class="issuer">Deloitte via Forage</div>
+          <p>Performed deep-dive data analysis and forensic auditing on organizational datasets.</p>
+        </article>
+        <article class="panel cert reveal">
+          <h3>AI for Beginners</h3>
+          <div class="issuer">HP LIFE</div>
+          <p>Mastered AI and Machine Learning fundamentals, including ethical framework implementation.</p>
+        </article>
+        <article class="panel cert reveal">
+          <h3>JobReady Program</h3>
+          <div class="issuer">Wadhwani Foundation</div>
+          <p>Certified in business communication and professional skills for technical environments.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="container">
+      <div class="contact-card reveal">
+        <div class="contact-content">
+          <div>
+            <div class="kicker">Contact</div>
+            <h2>Let’s connect before the meter hits 100%.</h2>
+            <p>
+              Open to entry-level opportunities involving Python, IoT systems, data analytics,
+              cybersecurity, network security, and forensic technology.
+            </p>
+          </div>
+          <div class="links">
+            <button class="link-card contact-trigger" type="button">✉ Open message box</button>
+            <a class="link-card" href="http://www.linkedin.com/in/priyanshu-pandey08" target="_blank" rel="noreferrer">↗ LinkedIn / priyanshu-pandey08</a>
+            <div class="link-card">⌖ Mumbai, India</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="chat-overlay" id="chatOverlay" aria-hidden="true">
+    <div class="chat-box" role="dialog" aria-modal="true" aria-labelledby="chatTitle">
+      <div class="chat-head">
+        <div>
+          <h3 id="chatTitle">Send a Message</h3>
+          <p>To: <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="0d7d7f64746c637e65787d6c636968743d353f3d3d3e4d6a606c6461236e6260">[email&#160;protected]</a></p>
+        </div>
+        <button class="chat-close" id="chatClose" type="button" aria-label="Close chat box">×</button>
+      </div>
+
+      <form class="chat-form" id="contactForm" action="https://formsubmit.co/priyanshupandey082003@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="New portfolio contact message" />
+        <input type="hidden" name="_captcha" value="false" />
+        <input type="hidden" name="_template" value="table" />
+
+        <label>
+          Your email
+          <input id="senderEmail" name="email" type="email" placeholder="yourname@example.com" required />
+        </label>
+
+        <label>
+          Your message
+          <textarea id="senderMessage" name="message" placeholder="Write your message here..." required></textarea>
+        </label>
+
+        <p class="chat-note">
+          This form sends messages to Priyanshu's email through FormSubmit. On the first live submission,
+          FormSubmit may ask the owner to confirm the email once.
+        </p>
+
+        <button class="chat-submit" type="submit">Send Message →</button>
+      </form>
+    </div>
+  </div>
+
+  <footer class="container">© <span id="year"></span> Priyanshu Pandey · Portfolio · Phone number intentionally omitted.</footer>
+
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach((el, index) => {
+      el.style.transitionDelay = `${Math.min(index * 45, 220)}ms`;
+      observer.observe(el);
+    });
+
+    const chatOverlay = document.getElementById('chatOverlay');
+    const chatClose = document.getElementById('chatClose');
+    const openChatButtons = document.querySelectorAll('.contact-trigger');
+
+    function openChat() {
+      chatOverlay.classList.add('active');
+      chatOverlay.setAttribute('aria-hidden', 'false');
+      setTimeout(() => document.getElementById('senderEmail').focus(), 80);
+    }
+
+    function closeChat() {
+      chatOverlay.classList.remove('active');
+      chatOverlay.setAttribute('aria-hidden', 'true');
+    }
+
+    openChatButtons.forEach((button) => button.addEventListener('click', openChat));
+    chatClose.addEventListener('click', closeChat);
+    chatOverlay.addEventListener('click', (event) => {
+      if (event.target === chatOverlay) closeChat();
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && chatOverlay.classList.contains('active')) closeChat();
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v833ccba57c9e4d2798f2e76cebdd09a11778172276447" integrity="sha512-57MDmcccJXYtNnH+ZiBwzC4jb2rvgVCEokYN+L/nLlmO8rfYT/gIpW2A569iJ/3b+0UEasghjuZH/ma3wIs/EQ==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9ff0f1580af7cf85',t:'MTc3OTMzODg0Mg=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
